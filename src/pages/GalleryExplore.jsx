@@ -301,7 +301,7 @@ function GalleryExplore({ galleries }) {
               aria-label="Go to regular gallery display"
             >
               <span className="btn-icon">▦</span>
-              <span className="btn-label">Regular Gallery</span>
+              <span className="btn-label">Details View</span>
             </button>
           </div>
         </div>

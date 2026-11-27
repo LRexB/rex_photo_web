@@ -15,6 +15,7 @@ function Footer() {
           <ul>
             <li><a href="#about" className="nav-link-construction" title="Under construction">About <span className="construction-badge">🔨</span></a></li>
             <li><a href="#help" className="nav-link-construction" title="Under construction">Help <span className="construction-badge">🔨</span></a></li>
+            <li><a href="#faq" className="nav-link-construction" title="Under construction">FAQ <span className="construction-badge">🔨</span></a></li>
           </ul>
         </div>
 

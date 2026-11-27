@@ -70,10 +70,9 @@ function LandingPage({ galleries, loading, searchState, onSearchStateChange }) {
             <div className="gallery-rows">
               <FeaturedGallery galleries={galleries.all} />
               <GalleryRow
-                title="Latest Galleries"
+                title="My Galleries"
                 galleries={galleries.latest}
               />
-
               <form className="gallery-search" onSubmit={handleSearchSubmit}>
                 <label className="gallery-search-label" htmlFor="gallery-tag-search">
                   Search gallery hashtags
@@ -115,7 +114,7 @@ function LandingPage({ galleries, loading, searchState, onSearchStateChange }) {
 
 
               <GalleryRow
-                title="Recommended"
+                title="Recommended Galleries"
                 galleries={galleries.recommended}
               />
               <GalleryRow
