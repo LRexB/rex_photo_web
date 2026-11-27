@@ -145,7 +145,7 @@ function GalleryExplore({ galleries }) {
       isProgrammaticScroll.current = true
       setActiveIndex(index)
 
-      targetSlide.scrollIntoView({ behavior: 'smooth' })
+      targetSlide.scrollIntoView({ behavior: 'auto' })
 
       setTimeout(() => {
         isProgrammaticScroll.current = false
