@@ -454,16 +454,15 @@
    -------------------------------------------------------------------------- */
 .scroll-reminder {
   position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 70px;
+  right: 12px;
   display: flex;
   align-items: center;
   gap: 6px;
   background: rgba(14, 14, 18, 0.85);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(212, 175, 55, 0.4);
-  z-index: 200;
+  z-index: 2100;
   padding: 6px 14px;
   color: var(--accent-color, #d4af37);
   font-size: 13px;
@@ -480,8 +479,8 @@
   white-space: nowrap;
 }
 @keyframes scrollReminderFadeIn {
-  0% { opacity: 0; transform: translate(-50%, 20px); }
-  100% { opacity: 0.9; transform: translate(-50%, 0); }
+  0% { opacity: 0; transform: translate(0, 20px); }
+  100% { opacity: 0.9; transform: translate(0, 0); }
 }
 
 @media (max-width: 900px) {
