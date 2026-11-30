@@ -1,0 +1,25 @@
+/* AboutMe page styles */
+.about-me {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-light);
+}
+
+.about-me h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-me section {
+  margin-bottom: 1.5rem;
+}
+
+.about-me h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-me p {
+  line-height: 1.5;
+}

@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import './Footer.css'
+
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -13,8 +15,8 @@ function Footer() {
         <div className="footer-section">
           <h3>Information</h3>
           <ul>
-            <li><a href="#about" className="nav-link-construction" title="Under construction">About <span className="construction-badge">🔨</span></a></li>
-            <li><a href="#help" className="nav-link-construction" title="Under construction">Help <span className="construction-badge">🔨</span></a></li>
+            <li><Link to="/about" className="nav-link">About</Link></li>
+            <li><Link to="/guide" className="nav-link">Help</Link></li>
             <li><a href="#faq" className="nav-link-construction" title="Under construction">FAQ <span className="construction-badge">🔨</span></a></li>
           </ul>
         </div>

@@ -4,7 +4,9 @@ import LandingPage from './pages/LandingPage'
 import GalleryDetail from './pages/GalleryDetail'
 import GalleryExplore from './pages/GalleryExplore'
 import { scanGalleries, sortGalleriesByDate } from './utils/galleryUtils'
-import './App.css'
+import NavigationGuide from './pages/NavigationGuide'
+import AboutMe from './pages/AboutMe'
+
 
 function App() {
   const [galleries, setGalleries] = useState({ all: [], latest: [], recommended: [], popular: [] })
@@ -63,6 +65,8 @@ function App() {
         />
         <Route path="/gallery/:id" element={<GalleryDetail galleries={galleries} />} />
         <Route path="/gallery/:id/explore" element={<GalleryExplore galleries={galleries} />} />
+          <Route path="/guide" element={<NavigationGuide />} />
+          <Route path="/about" element={<AboutMe />} />
       </Routes>
     </Router>
   )

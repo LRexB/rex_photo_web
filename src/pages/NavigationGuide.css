@@ -1,0 +1,21 @@
+/* NavigationGuide page styles */
+.navigation-guide {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-light);
+}
+
+.navigation-guide h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.navigation-guide ul {
+  list-style: disc;
+  margin-left: 1.5rem;
+}
+
+.navigation-guide li {
+  margin-bottom: 0.5rem;
+}

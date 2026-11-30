@@ -2,12 +2,22 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .gallery-detail-main {
   flex: 1;
   padding: 40px 0;
+  max-width: 1400px;
+  margin: 0 auto;
 }
+
+
 
 .gallery-detail-top-nav {
   display: flex;
