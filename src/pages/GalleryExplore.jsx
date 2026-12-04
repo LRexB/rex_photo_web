@@ -293,6 +293,7 @@ function GalleryExplore({ galleries }) {
           </div>
 
           {/* Right: Regular Gallery Display Button */}
+          {/*}
           <div className="explore-hud-right">
             <button
               className="explore-hud-btn explore-hud-regular"
@@ -304,6 +305,7 @@ function GalleryExplore({ galleries }) {
               <span className="btn-label">Details View</span>
             </button>
           </div>
+          */}
         </div>
       </header>
 

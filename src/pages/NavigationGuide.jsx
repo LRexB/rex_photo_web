@@ -20,7 +20,6 @@ function NavigationGuide() {
             <li><strong>Explore</strong> – Dive into a gallery and scroll through its images.</li>
             <li><strong>Help (question‑mark)</strong> – Opens this guide or the About Me page.</li>
           </ul>
-          <p>Use the navigation toggle (three bars) on mobile to open the menu.</p>
         </div>
       </main>
       <Footer />

@@ -5,7 +5,6 @@ import { IMAGE_BASE_URL } from '../config/imageConfig';
 import './Header.css';
 
 function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -53,30 +52,7 @@ function Header() {
             </ul>
           </div>
         )}
-
-        {/* Mobile toggle */}
-        <button className="nav-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
       </div>
-
-      {/* Mobile navigation panel */}
-      {isMenuOpen && (
-        <nav className="nav-mobile">
-          <ul className="nav-menu">
-            {menuItems.map((item) => (
-              <li key={item}>
-                <a href={`#${item.toLowerCase()}`} className="nav-link nav-link-construction" onClick={() => setIsMenuOpen(false)} title="Under construction">
-                  {item}
-                  <span className="construction-badge">🔨</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }
