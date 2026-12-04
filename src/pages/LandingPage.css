@@ -6,16 +6,16 @@
 
 .gallery-main {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   padding: 40px 0;
-  max-width: 1400px;
-  margin: 0 auto;
 }
-
 
 .gallery-rows {
   display: flex;
   flex-direction: column;
   gap: 50px;
+  min-width: 0;
 }
 
 .gallery-search {

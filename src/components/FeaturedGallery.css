@@ -1,5 +1,6 @@
 .featured-gallery-section {
   width: 100%;
+  min-width: 0;
   margin-bottom: 10px;
 }
 

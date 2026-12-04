@@ -1,5 +1,6 @@
 .gallery-row {
   width: 100%;
+  min-width: 0;
 }
 
 .gallery-row-header {
@@ -43,6 +44,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
+  min-width: 0;
 }
 
 .gallery-row-container {
@@ -54,6 +56,7 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   flex: 1;
+  min-width: 0;
   
   /* Hide scrollbar */
   scrollbar-width: none;

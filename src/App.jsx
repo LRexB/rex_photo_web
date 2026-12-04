@@ -6,6 +6,7 @@ import GalleryExplore from './pages/GalleryExplore'
 import { scanGalleries, sortGalleriesByDate } from './utils/galleryUtils'
 import NavigationGuide from './pages/NavigationGuide'
 import AboutMe from './pages/AboutMe'
+import './App.css'
 
 
 function App() {
