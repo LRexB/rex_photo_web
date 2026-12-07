@@ -70,7 +70,7 @@ function LandingPage({ galleries, loading, searchState, onSearchStateChange }) {
             <div className="gallery-rows">
               <FeaturedGallery galleries={galleries.all} />
               <GalleryRow
-                title="My Galleries"
+                title="My Galleries and Projects"
                 galleries={galleries.latest}
               />
               <form className="gallery-search" onSubmit={handleSearchSubmit}>

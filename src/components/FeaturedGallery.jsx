@@ -327,7 +327,7 @@ function FeaturedGallery({ galleries, featuredGalleryOverride }) {
       {/* Section Header */}
       <div className="gallery-row-header featured-header">
         <h2 className="gallery-row-title featured-section-title">
-          <span className="featured-heading-label">Featured Gallery:</span>
+          <span className="featured-heading-label">Featured Project:</span>
           <span className="featured-gallery-named-title">{gallery.name}</span>
         </h2>
 
