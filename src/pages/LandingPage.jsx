@@ -72,6 +72,7 @@ function LandingPage({ galleries, loading, searchState, onSearchStateChange }) {
               <GalleryRow
                 title="My Galleries and Projects"
                 galleries={galleries.latest}
+                layout="grid"
               />
               <form className="gallery-search" onSubmit={handleSearchSubmit}>
                 <label className="gallery-search-label" htmlFor="gallery-tag-search">
