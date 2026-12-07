@@ -5,7 +5,7 @@ import {
   FEATURED_ROTATION_INTERVAL,
   FEATURED_AUTO_ROTATE
 } from '../config/featuredConfig'
-import { getGalleryPhotos, formatDate } from '../utils/galleryUtils'
+import { getGalleryPhotos } from '../utils/galleryUtils'
 import './FeaturedGallery.css'
 
 function FeaturedGallery({ galleries, featuredGalleryOverride }) {
@@ -508,24 +508,19 @@ function FeaturedGallery({ galleries, featuredGalleryOverride }) {
         )}
 
         {/* Floating Glassmorphic Details Card */}
-        <div
-          className="featured-overlay-card"
-          onClick={() => navigate(`/gallery/${gallery.id}/explore?photo=${displayIndex}`)}
-          title={`Click to explore ${gallery.name} gallery`}
-        >
-          <div className="featured-card-meta">
-            <div className="featured-gallery-title-row">
-              <span className="featured-gallery-name">{gallery.name}</span>
-              <span className="featured-meta-separator">•</span>
-              <span className="featured-gallery-date">{formatDate(gallery.date)}</span>
-            </div>
-            {gallery.description && (
+        {gallery.description && (
+          <div
+            className="featured-overlay-card"
+            onClick={() => navigate(`/gallery/${gallery.id}/explore?photo=${displayIndex}`)}
+            title={`Click to explore ${gallery.name} gallery`}
+          >
+            <div className="featured-card-meta">
               <p className="featured-gallery-desc">
                 {gallery.description}
               </p>
-            )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Bottom Thumbnail Strip with Discreet Progress Bar */}
         {photos.length > 1 && (
