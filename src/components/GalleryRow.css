@@ -191,6 +191,7 @@
   line-height: 1.55;
   color: rgba(240, 240, 240, 0.85);
   margin: 0;
+  white-space: pre-line;
 }
 
 .scroll-button:disabled {

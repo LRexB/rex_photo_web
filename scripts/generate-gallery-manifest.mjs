@@ -18,31 +18,121 @@ async function fileExists(filePath) {
   }
 }
 
-async function readDescription(galleryDir) {
-  const descriptionPath = path.join(galleryDir, 'description.txt')
-  if (!(await fileExists(descriptionPath))) {
-    return {
-      description: '',
-      tags: []
+function joinCleanedLines(lines) {
+  let start = 0
+  let end = lines.length - 1
+
+  while (start <= end && lines[start] === '') {
+    start += 1
+  }
+  while (end >= start && lines[end] === '') {
+    end -= 1
+  }
+
+  const result = []
+  let previousWasBlank = false
+
+  for (let i = start; i <= end; i += 1) {
+    const line = lines[i]
+    if (line === '') {
+      if (!previousWasBlank) {
+        result.push('')
+        previousWasBlank = true
+      }
+    } else {
+      result.push(line)
+      previousWasBlank = false
     }
   }
 
-  const text = await fs.readFile(descriptionPath, 'utf8')
-  const normalizedText = text.trim()
+  return result.join('\n')
+}
+
+function parseDescriptionText(text) {
+  const normalizedText = text.replace(/\r\n?/g, '\n')
   const tags = Array.from(
     new Set(
       Array.from(normalizedText.matchAll(/(^|\s)#([\w-]+)/g), ([, , tag]) => tag.toLowerCase())
     )
   )
-  const description = normalizedText
-    .replace(/(^|\s)#[\w-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+
+  const lines = normalizedText.split('\n')
+  const preambleLines = []
+  const sections = {
+    summary: [],
+    details: []
+  }
+
+  let currentSection = null
+  let hasExplicitSections = false
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim()
+
+    if (/^summary:?$/i.test(trimmed)) {
+      currentSection = 'summary'
+      hasExplicitSections = true
+      continue
+    }
+
+    if (/^details:?$/i.test(trimmed)) {
+      currentSection = 'details'
+      hasExplicitSections = true
+      continue
+    }
+
+    const hadContent = trimmed.length > 0
+    const cleanedLine = rawLine
+      .replace(/(^|\s)#[\w-]+/g, '$1')
+      .replace(/[ \t]+/g, ' ')
+      .trim()
+
+    // Skip lines that only contained hashtags
+    if (hadContent && cleanedLine === '') {
+      continue
+    }
+
+    if (currentSection) {
+      sections[currentSection].push(cleanedLine)
+    } else {
+      preambleLines.push(cleanedLine)
+    }
+  }
+
+  let summary = ''
+  let details = ''
+
+  if (hasExplicitSections) {
+    summary = joinCleanedLines(sections.summary)
+    if (!summary) {
+      summary = joinCleanedLines(preambleLines)
+    }
+    details = joinCleanedLines(sections.details)
+  } else {
+    summary = joinCleanedLines(preambleLines)
+  }
 
   return {
-    description,
+    description: summary,
+    summary,
+    details,
     tags
   }
+}
+
+async function readDescription(galleryDir) {
+  const descriptionPath = path.join(galleryDir, 'description.txt')
+  if (!(await fileExists(descriptionPath))) {
+    return {
+      description: '',
+      summary: '',
+      details: '',
+      tags: []
+    }
+  }
+
+  const text = await fs.readFile(descriptionPath, 'utf8')
+  return parseDescriptionText(text)
 }
 
 async function getGalleryPhotos(galleryDir) {
@@ -80,6 +170,8 @@ async function generateManifest() {
     galleries.push({
       id,
       description: metadata.description,
+      summary: metadata.summary,
+      details: metadata.details,
       tags: metadata.tags,
       photos
     })

@@ -12,11 +12,14 @@ function GalleryExplore({ galleries }) {
   const [currentGallery, setCurrentGallery] = useState(null)
   const [photos, setPhotos] = useState([])
   const [loading, setLoading] = useState(true)
-  const [activeIndex, setActiveIndex] = useState(() => {
-    const p = parseInt(searchParams.get('photo'), 10)
-    return !isNaN(p) && p >= 0 ? p : 0
-  })
+  const [activeIndex, setActiveIndex] = useState(0)
   const [selectedLightboxPhoto, setSelectedLightboxPhoto] = useState(null)
+
+  const summaryText = (currentGallery?.summary ?? currentGallery?.description ?? '').trim()
+  const detailsText = (currentGallery?.details || '').trim()
+  const hasDescriptionSlide = Boolean(summaryText || detailsText)
+  const slideOffset = hasDescriptionSlide ? 1 : 0
+  const totalSlides = photos.length + slideOffset
 
   const scrollContainerRef = useRef(null)
   const slideRefs = useRef([])
@@ -79,14 +82,15 @@ function GalleryExplore({ galleries }) {
     }
   }, [id, galleries])
 
-  // 2. Initial scroll to requested photo index
+  // 2. Initial scroll to requested photo index (or description slide at 0)
   useEffect(() => {
-    if (photos.length === 0) return
+    if (totalSlides === 0) return
 
-    const initialPhotoParam = parseInt(searchParams.get('photo'), 10)
+    const photoParam = searchParams.get('photo')
+    const initialPhotoParam = photoParam !== null ? parseInt(photoParam, 10) : NaN
     const targetIdx =
       !isNaN(initialPhotoParam) && initialPhotoParam >= 0 && initialPhotoParam < photos.length
-        ? initialPhotoParam
+        ? slideOffset + initialPhotoParam
         : 0
 
     setActiveIndex(targetIdx)
@@ -100,45 +104,46 @@ function GalleryExplore({ galleries }) {
     }, 60)
 
     return () => clearTimeout(timer)
-  }, [photos.length, searchParams])
+  }, [totalSlides, photos.length, slideOffset, searchParams])
 
-  // 3. Intersection Observer to keep activeIndex accurately in sync with user scrolling
+  // 3. Keep activeIndex accurately in sync with user scrolling (supports compact intro slide)
   useEffect(() => {
-    if (photos.length === 0 || !scrollContainerRef.current) return
+    if (totalSlides === 0 || !scrollContainerRef.current) return
 
     const container = scrollContainerRef.current
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isProgrammaticScroll.current) return
+    const updateActiveSlide = () => {
+      if (isProgrammaticScroll.current) return
 
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-            const idx = parseInt(entry.target.getAttribute('data-index'), 10)
-            if (!isNaN(idx)) {
-              setActiveIndex(idx)
-            }
-          }
-        })
-      },
-      {
-        root: container,
-        threshold: 0.5
+      const scrollTop = container.scrollTop
+      let closestIdx = 0
+      let minDistance = Infinity
+
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = slideRefs.current[i]
+        if (!slide) continue
+        const distance = Math.abs(slide.offsetTop - scrollTop)
+        if (distance < minDistance) {
+          minDistance = distance
+          closestIdx = i
+        }
       }
-    )
 
-    slideRefs.current.forEach((slide) => {
-      if (slide) observer.observe(slide)
-    })
+      setActiveIndex(closestIdx)
+    }
+
+    container.addEventListener('scroll', updateActiveSlide, { passive: true })
+    window.addEventListener('resize', updateActiveSlide)
 
     return () => {
-      observer.disconnect()
+      container.removeEventListener('scroll', updateActiveSlide)
+      window.removeEventListener('resize', updateActiveSlide)
     }
-  }, [photos])
+  }, [photos, hasDescriptionSlide, totalSlides])
 
   // 4. Smooth scroll to specific slide
   const scrollToSlide = useCallback(
     (index) => {
-      if (index < 0 || index >= photos.length) return
+      if (index < 0 || index >= totalSlides) return
       const targetSlide = slideRefs.current[index]
       if (!targetSlide) return
 
@@ -151,7 +156,7 @@ function GalleryExplore({ galleries }) {
         isProgrammaticScroll.current = false
       }, 700)
     },
-    [photos.length]
+    [totalSlides]
   )
 
   const handlePrev = useCallback(() => {
@@ -161,10 +166,10 @@ function GalleryExplore({ galleries }) {
   }, [activeIndex, scrollToSlide])
 
   const handleNext = useCallback(() => {
-    if (activeIndex < photos.length - 1) {
+    if (activeIndex < totalSlides - 1) {
       scrollToSlide(activeIndex + 1)
     }
-  }, [activeIndex, photos.length, scrollToSlide])
+  }, [activeIndex, totalSlides, scrollToSlide])
 
   const handleReturn = useCallback(() => {
     if (window.history.length > 1) {
@@ -251,8 +256,16 @@ function GalleryExplore({ galleries }) {
     )
   }
 
-  const currentPhoto = photos[activeIndex] || photos[0]
-  const progressPercent = photos.length > 0 ? ((activeIndex + 1) / photos.length) * 100 : 0
+  const progressPercent = totalSlides > 0 ? ((activeIndex + 1) / totalSlides) * 100 : 0
+  const introBackdropSrc =
+    photos[0]?.fullsize || photos[0]?.featured || photos[0]?.thumbnail || currentGallery.thumbnail
+  const activePhotoNumber = activeIndex - slideOffset + 1
+  const counterLabel =
+    hasDescriptionSlide && activeIndex === 0
+      ? 'About'
+      : photos.length > 0
+        ? `${activePhotoNumber} of ${photos.length}`
+        : '0 of 0'
 
   return (
     <div
@@ -288,7 +301,7 @@ function GalleryExplore({ galleries }) {
             <span className="explore-gallery-name">{currentGallery.name}</span>
             <span className="explore-divider">•</span>
             <span className="explore-counter-pill">
-              {photos.length > 0 ? `${activeIndex + 1} of ${photos.length}` : '0 of 0'}
+              {counterLabel}
             </span>
           </div>
 
@@ -314,15 +327,45 @@ function GalleryExplore({ galleries }) {
 
       {/* Scrolling Minimal Full Page Scroller */}
       <main ref={scrollContainerRef} className="explore-scroll-feed">
+        {hasDescriptionSlide && (
+          <section
+            key="gallery-description-slide"
+            ref={(el) => (slideRefs.current[0] = el)}
+            data-index={0}
+            className={`explore-photo-slide explore-description-slide ${activeIndex === 0 ? 'is-active-slide' : ''}`}
+          >
+            {introBackdropSrc && (
+              <div
+                className="explore-slide-backdrop"
+                style={{ backgroundImage: `url(${introBackdropSrc})` }}
+                aria-hidden="true"
+              />
+            )}
+            <div className="explore-slide-vignette" aria-hidden="true" />
+
+            <div className="explore-slide-stage">
+              <div className={`explore-description-card${detailsText ? ' has-details' : ''}`}>
+                {summaryText && (
+                  <p className="explore-description-text explore-description-summary">{summaryText}</p>
+                )}
+                {detailsText && (
+                  <p className="explore-description-text explore-description-details">{detailsText}</p>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
         {photos.map((photo, index) => {
+          const slideIndex = slideOffset + index
           const photoSrc = photo.fullsize || photo.featured || photo.thumbnail
-          const isCurrent = index === activeIndex
+          const isCurrent = slideIndex === activeIndex
 
           return (
             <section
               key={photo.id || photo.filename || index}
-              ref={(el) => (slideRefs.current[index] = el)}
-              data-index={index}
+              ref={(el) => (slideRefs.current[slideIndex] = el)}
+              data-index={slideIndex}
               className={`explore-photo-slide ${isCurrent ? 'is-active-slide' : ''}`}
             >
               {/* Softened Ambient Background of this Photo */}
@@ -352,7 +395,7 @@ function GalleryExplore({ galleries }) {
                     src={photoSrc}
                     alt={photo.title || `${currentGallery.name} photo ${index + 1}`}
                     className="explore-photo-img"
-                    loading={Math.abs(index - activeIndex) <= 1 ? 'eager' : 'lazy'}
+                    loading={Math.abs(slideIndex - activeIndex) <= 1 ? 'eager' : 'lazy'}
                     onError={(e) => {
                       if (photo.raw && e.target.src !== photo.raw) {
                         e.target.src = photo.raw

@@ -18,8 +18,8 @@ function GalleryCard({ gallery, onClick, showDescription = false }) {
       <div className="gallery-card-content">
         <h3 className="gallery-card-title">{gallery.name}</h3>
         {showDescription ? (
-          gallery.description ? (
-            <p className="gallery-card-description">{gallery.description}</p>
+          (gallery.summary || gallery.description) ? (
+            <p className="gallery-card-description">{gallery.summary || gallery.description}</p>
           ) : null
         ) : (
           <p className="gallery-card-date">{new Date(gallery.date + 'T00:00:00').toLocaleDateString()}</p>

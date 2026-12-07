@@ -365,11 +365,16 @@ export async function scanGalleries() {
           thumbnail = buildPhotoUrl(id, photos[0], IMAGE_TRANSFORMS.galleryCard)
         }
 
+        const summary = (gallery.summary ?? gallery.description ?? '').trim()
+        const details = (gallery.details || '').trim()
+
         galleries.push({
           id,
           date: parsed.date,
           name: parsed.displayName,
-          description: (gallery.description || '').trim(),
+          description: summary,
+          summary,
+          details,
           tags: normalizeGalleryTags(gallery.tags),
           thumbnail,
           photos,

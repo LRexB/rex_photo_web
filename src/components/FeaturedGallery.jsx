@@ -508,7 +508,7 @@ function FeaturedGallery({ galleries, featuredGalleryOverride }) {
         )}
 
         {/* Floating Glassmorphic Details Card */}
-        {gallery.description && (
+        {(gallery.summary || gallery.description) && (
           <div
             className="featured-overlay-card"
             onClick={() => navigate(`/gallery/${gallery.id}/explore?photo=${displayIndex}`)}
@@ -516,7 +516,7 @@ function FeaturedGallery({ galleries, featuredGalleryOverride }) {
           >
             <div className="featured-card-meta">
               <p className="featured-gallery-desc">
-                {gallery.description}
+                {gallery.summary || gallery.description}
               </p>
             </div>
           </div>

@@ -274,6 +274,62 @@
   box-sizing: border-box;
 }
 
+/* Photo-Sized Gallery Description Textbox (First Slide) */
+.explore-description-slide {
+  height: auto;
+  min-height: 0;
+}
+
+.explore-description-slide .explore-slide-stage {
+  height: auto;
+  padding: 74px 84px 0 84px;
+}
+
+.explore-description-card {
+  width: min(860px, 100%);
+  min-height: 120px;
+  padding: 28px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(212, 175, 55, 0.08);
+  user-select: text;
+}
+
+.explore-description-card.has-details {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.explore-description-text {
+  margin: 0;
+  max-width: 740px;
+  width: 100%;
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: #111111;
+  white-space: pre-line;
+}
+
+.explore-description-card.has-details .explore-description-summary {
+  font-weight: 600;
+}
+
+.explore-description-details {
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.6;
+}
+
 /* Photo Frame */
 .explore-image-frame {
   position: relative;
@@ -488,6 +544,10 @@
     padding: 64px 60px 20px 60px;
   }
 
+  .explore-description-slide .explore-slide-stage {
+    padding: 68px 60px 0 60px;
+  }
+
   .explore-nav-arrow {
     width: 42px;
     height: 42px;
@@ -531,8 +591,22 @@
     padding: 60px 48px 18px 48px;
   }
 
+  .explore-description-slide .explore-slide-stage {
+    padding: 64px 24px 0 24px;
+  }
+
   .explore-image-frame {
     max-height: calc(100dvh - 170px);
+  }
+
+  .explore-description-card {
+    min-height: 96px;
+    padding: 20px 22px;
+  }
+
+  .explore-description-text {
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   .explore-photo-img {
@@ -600,8 +674,21 @@
     padding: 56px 44px 16px 44px;
   }
 
+  .explore-description-slide .explore-slide-stage {
+    padding: 60px 16px 0 16px;
+  }
+
   .explore-image-frame {
     max-height: calc(100dvh - 165px);
+  }
+
+  .explore-description-card {
+    min-height: 84px;
+    padding: 16px 18px;
+  }
+
+  .explore-description-text {
+    font-size: 15px;
   }
 
   .explore-photo-img {

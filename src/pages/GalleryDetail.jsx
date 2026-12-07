@@ -124,9 +124,16 @@ function GalleryDetail({ galleries }) {
             <p className="gallery-date">{new Date(currentGallery.date + 'T00:00:00').toLocaleDateString()}</p>
           </div>
 
-          <div className="gallery-description">
-            <p>{currentGallery.description}</p>
-          </div>
+          {(currentGallery.summary || currentGallery.description || currentGallery.details) && (
+            <div className="gallery-description">
+              {(currentGallery.summary || currentGallery.description) && (
+                <p>{currentGallery.summary || currentGallery.description}</p>
+              )}
+              {currentGallery.details && (
+                <p>{currentGallery.details}</p>
+              )}
+            </div>
+          )}
 
           <PhotoGrid 
             photos={photos}
