@@ -358,11 +358,14 @@ export async function scanGalleries() {
     try {
       const parsed = parseGalleryName(id)
       if (parsed) {
-        // Use first photo as thumbnail when available
+        // Build up to 4 thumbnails for the 2x2 collage card (and keep first as primary thumbnail)
         let thumbnail = '/images/default-thumbnail.jpg'
         const photos = Array.isArray(gallery.photos) ? gallery.photos : []
-        if (photos.length > 0) {
-          thumbnail = buildPhotoUrl(id, photos[0], IMAGE_TRANSFORMS.galleryCard)
+        const thumbnails = photos
+          .slice(0, 4)
+          .map((filename) => buildPhotoUrl(id, filename, IMAGE_TRANSFORMS.galleryCard))
+        if (thumbnails.length > 0) {
+          thumbnail = thumbnails[0]
         }
 
         const summary = (gallery.summary ?? gallery.description ?? '').trim()
@@ -377,6 +380,7 @@ export async function scanGalleries() {
           details,
           tags: normalizeGalleryTags(gallery.tags),
           thumbnail,
+          thumbnails,
           photos,
           photoCount: photos.length
         })
