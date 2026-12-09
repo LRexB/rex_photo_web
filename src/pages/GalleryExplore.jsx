@@ -1,6 +1,7 @@
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { getGalleryPhotos, enrichPhotosWithExif } from '../utils/galleryUtils'
+import Header from '../components/Header'
 import PhotoLightbox from '../components/PhotoLightbox'
 import PrintOrderModal from '../components/PrintOrderModal'
 import './GalleryExplore.css'
@@ -275,30 +276,11 @@ function GalleryExplore({ galleries }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Floating Minimal HUD */}
-      <header className="explore-top-hud">
-        {/* Top Progress Line */}
-        <div
-          className="explore-progress-bar"
-          style={{ width: `${progressPercent}%` }}
-          aria-hidden="true"
-        />
-
-        <div className="explore-hud-content">
-          {/* Left: Return Button */}
-          <div className="explore-hud-left">
-            <button
-              className="explore-hud-btn explore-hud-return"
-              onClick={handleReturn}
-              title="Return to previous page (Esc)"
-              aria-label="Return to previous page"
-            >
-              <span className="btn-icon">←</span>
-              <span className="btn-label">Return</span>
-            </button>
-          </div>
-
-          {/* Center: Gallery Title & Progress */}
+      {/* Shared Translucent Site Header with Gallery Title & Progress */}
+      <Header
+        overlay
+        progressPercent={progressPercent}
+        centerContent={(
           <div className="explore-hud-center">
             <span className="explore-gallery-name">{currentGallery.name}</span>
             <span className="explore-divider">•</span>
@@ -306,23 +288,8 @@ function GalleryExplore({ galleries }) {
               {counterLabel}
             </span>
           </div>
-
-          {/* Right: Regular Gallery Display Button */}
-          {/*}
-          <div className="explore-hud-right">
-            <button
-              className="explore-hud-btn explore-hud-regular"
-              onClick={handleGoToRegularGallery}
-              title="Go to regular grid display (G)"
-              aria-label="Go to regular gallery display"
-            >
-              <span className="btn-icon">▦</span>
-              <span className="btn-label">Details View</span>
-            </button>
-          </div>
-          */}
-        </div>
-      </header>
+        )}
+      />
 
       {/* Floating Back & Forward Navigation Controls */}
       {/* Navigation arrows removed for cleaner vertical scrolling */}

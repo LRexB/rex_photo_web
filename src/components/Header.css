@@ -1,10 +1,28 @@
 .header {
-  background-color: rgba(26, 26, 26, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(20, 20, 24, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.header.header-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.header-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37, #f7df8d);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .back-button-wrapper {
@@ -26,6 +44,21 @@
 
 .header-logo {
   flex: 1;
+  min-width: 0;
+}
+
+.header-center-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.header-right-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .logo-button {
@@ -117,7 +150,38 @@
     display: flex;
   }
   .header-container {
-    padding: 20px;
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container.has-center-content {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .header-container.has-center-content .header-center-content {
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header-container.has-center-content .logo-thumbnail {
+    width: 44px;
+    height: 44px;
+  }
+
+  .header-container.has-center-content .logo-text {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+
+  .header-container.has-center-content .help-button {
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
   }
 }
 

@@ -59,7 +59,7 @@ function LandingPage({ galleries, loading, searchState, onSearchStateChange }) {
 
   return (
     <div className="landing-page">
-      <Header />
+      <Header overlay />
       <Banner />
 
       <main className="gallery-main">

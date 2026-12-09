@@ -100,10 +100,11 @@
 .explore-hud-center {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   text-align: center;
   overflow: hidden;
-  max-width: 50%;
+  max-width: 100%;
 }
 
 .explore-gallery-name {
@@ -270,7 +271,7 @@
   width: 100%;
   max-width: 1400px;
   height: 100%;
-  padding: 68px 84px 22px 84px;
+  padding: 102px 84px 22px 84px;
   box-sizing: border-box;
 }
 
@@ -282,7 +283,7 @@
 
 .explore-description-slide .explore-slide-stage {
   height: auto;
-  padding: 74px 84px 0 84px;
+  padding: 108px 84px 0 84px;
 }
 
 .explore-description-card {
@@ -337,7 +338,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: calc(100dvh - 165px);
+  max-height: calc(100dvh - 196px);
   max-width: 100%;
   border-radius: 12px;
   cursor: pointer;
@@ -351,7 +352,7 @@
 }
 
 .explore-photo-img {
-  max-height: calc(100dvh - 165px);
+  max-height: calc(100dvh - 196px);
   max-width: 100%;
   width: auto;
   height: auto;
@@ -511,7 +512,7 @@
    -------------------------------------------------------------------------- */
 .scroll-reminder {
   position: fixed;
-  top: 70px;
+  top: 104px;
   right: 12px;
   display: flex;
   align-items: center;
@@ -542,11 +543,11 @@
 
 @media (max-width: 900px) {
   .explore-slide-stage {
-    padding: 64px 60px 20px 60px;
+    padding: 100px 60px 20px 60px;
   }
 
   .explore-description-slide .explore-slide-stage {
-    padding: 68px 60px 0 60px;
+    padding: 104px 60px 0 60px;
   }
 
   .explore-nav-arrow {
@@ -589,15 +590,15 @@
   }
 
   .explore-slide-stage {
-    padding: 60px 48px 18px 48px;
+    padding: 108px 48px 18px 48px;
   }
 
   .explore-description-slide .explore-slide-stage {
-    padding: 64px 24px 0 24px;
+    padding: 112px 24px 0 24px;
   }
 
   .explore-image-frame {
-    max-height: calc(100dvh - 170px);
+    max-height: calc(100dvh - 210px);
   }
 
   .explore-description-card {
@@ -620,7 +621,7 @@
   }
 
   .explore-photo-img {
-    max-height: calc(100dvh - 170px);
+    max-height: calc(100dvh - 210px);
   }
 
   .explore-nav-arrow {
@@ -681,15 +682,15 @@
   }
 
   .explore-slide-stage {
-    padding: 56px 44px 16px 44px;
+    padding: 104px 44px 16px 44px;
   }
 
   .explore-description-slide .explore-slide-stage {
-    padding: 60px 16px 0 16px;
+    padding: 108px 16px 0 16px;
   }
 
   .explore-image-frame {
-    max-height: calc(100dvh - 165px);
+    max-height: calc(100dvh - 205px);
   }
 
   .explore-description-card {
@@ -711,6 +712,6 @@
   }
 
   .explore-photo-img {
-    max-height: calc(100dvh - 165px);
+    max-height: calc(100dvh - 205px);
   }
 }
