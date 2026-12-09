@@ -1,17 +1,18 @@
 import { useEffect } from 'react'
 import './PhotoLightbox.css'
 
-function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
+function PhotoLightbox({ photo, photos, onClose, onNext, onPrev, onOrderPrint, isOrderOpen = false }) {
   useEffect(() => {
     const handleKeypress = (e) => {
+      if (isOrderOpen) return
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowRight') onNext()
       if (e.key === 'ArrowLeft') onPrev()
     }
-    
+
     window.addEventListener('keydown', handleKeypress)
     return () => window.removeEventListener('keydown', handleKeypress)
-  }, [onClose, onNext, onPrev])
+  }, [onClose, onNext, onPrev, isOrderOpen])
 
   const currentIndex = photos.findIndex(p => p.id === photo.id)
   const hasNext = currentIndex < photos.length - 1
@@ -22,7 +23,7 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
       <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
         {/* Main Image Area */}
         <div className="lightbox-main">
-          <button 
+          <button
             className="lightbox-close"
             onClick={onClose}
             aria-label="Close"
@@ -30,7 +31,7 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
             ✕
           </button>
 
-          <button 
+          <button
             className={`lightbox-nav lightbox-prev ${!hasPrev ? 'disabled' : ''}`}
             onClick={onPrev}
             disabled={!hasPrev}
@@ -40,8 +41,8 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
           </button>
 
           <div className="lightbox-image-container">
-            <img 
-              src={photo.fullsize} 
+            <img
+              src={photo.fullsize}
               alt={photo.title}
               className="lightbox-image"
               onError={(e) => {
@@ -54,7 +55,7 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
             />
           </div>
 
-          <button 
+          <button
             className={`lightbox-nav lightbox-next ${!hasNext ? 'disabled' : ''}`}
             onClick={onNext}
             disabled={!hasNext}
@@ -96,6 +97,16 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev }) {
               </div>
             </div>
           </div>
+
+          {onOrderPrint && (
+            <button
+              type="button"
+              className="lightbox-order-btn"
+              onClick={() => onOrderPrint(photo)}
+            >
+              Order Print
+            </button>
+          )}
 
           <div className="metadata-counter">
             Photo {currentIndex + 1} of {photos.length}

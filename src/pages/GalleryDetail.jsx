@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import Header from '../components/Header'
 import PhotoGrid from '../components/PhotoGrid'
 import PhotoLightbox from '../components/PhotoLightbox'
+import PrintOrderModal from '../components/PrintOrderModal'
 import Footer from '../components/Footer'
 import { getGalleryPhotos, enrichPhotosWithExif } from '../utils/galleryUtils'
 import './GalleryDetail.css'
@@ -14,6 +15,7 @@ function GalleryDetail({ galleries }) {
   const [currentGallery, setCurrentGallery] = useState(null)
   const [photos, setPhotos] = useState([])
   const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const [orderPhoto, setOrderPhoto] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -34,29 +36,29 @@ function GalleryDetail({ galleries }) {
       }
 
       if (gallery) {
-          setCurrentGallery(gallery);
-          if (!searchParams.get('skipRedirect')) {
-            navigate(`/gallery/${id}/explore`, { replace: true });
-          }
-        } else {
-          setCurrentGallery(null);
+        setCurrentGallery(gallery);
+        if (!searchParams.get('skipRedirect')) {
+          navigate(`/gallery/${id}/explore`, { replace: true });
         }
-        
-        // Load photos instantly from manifest (no image fetching)
-        try {
-          const galleryPhotos = await getGalleryPhotos(id)
-          setPhotos(galleryPhotos)
+      } else {
+        setCurrentGallery(null);
+      }
 
-          // Stream EXIF metadata in the background
-          abortExif = enrichPhotosWithExif(galleryPhotos, (updated) => {
-            setPhotos(updated)
-          })
-        } catch (error) {
-          console.error('Error loading photos:', error)
-          setPhotos([])
-        }
-      
-      
+      // Load photos instantly from manifest (no image fetching)
+      try {
+        const galleryPhotos = await getGalleryPhotos(id)
+        setPhotos(galleryPhotos)
+
+        // Stream EXIF metadata in the background
+        abortExif = enrichPhotosWithExif(galleryPhotos, (updated) => {
+          setPhotos(updated)
+        })
+      } catch (error) {
+        console.error('Error loading photos:', error)
+        setPhotos([])
+      }
+
+
       setLoading(false)
     }
 
@@ -104,7 +106,7 @@ function GalleryDetail({ galleries }) {
   return (
     <div className="gallery-detail-page">
       <Header />
-      
+
       <main className="gallery-detail-main">
         <div className="container">
           <div className="gallery-detail-top-nav">
@@ -118,7 +120,7 @@ function GalleryDetail({ galleries }) {
               ✦ Full Page Explore View →
             </button>
           </div>
-          
+
           <div className="gallery-header">
             <h1>{currentGallery.name}</h1>
             <p className="gallery-date">{new Date(currentGallery.date + 'T00:00:00').toLocaleDateString()}</p>
@@ -135,7 +137,7 @@ function GalleryDetail({ galleries }) {
             </div>
           )}
 
-          <PhotoGrid 
+          <PhotoGrid
             photos={photos}
             onPhotoClick={setSelectedPhoto}
           />
@@ -143,9 +145,11 @@ function GalleryDetail({ galleries }) {
       </main>
 
       {selectedPhoto && (
-        <PhotoLightbox 
+        <PhotoLightbox
           photo={selectedPhoto}
           photos={photos}
+          isOrderOpen={Boolean(orderPhoto)}
+          onOrderPrint={(photo) => setOrderPhoto(photo)}
           onClose={() => setSelectedPhoto(null)}
           onNext={() => {
             const currentIndex = photos.findIndex(p => p.id === selectedPhoto.id)
@@ -159,6 +163,14 @@ function GalleryDetail({ galleries }) {
               setSelectedPhoto(photos[currentIndex - 1])
             }
           }}
+        />
+      )}
+
+      {orderPhoto && (
+        <PrintOrderModal
+          photo={orderPhoto}
+          galleryName={currentGallery.name}
+          onClose={() => setOrderPhoto(null)}
         />
       )}
 

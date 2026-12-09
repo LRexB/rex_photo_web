@@ -2,6 +2,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { getGalleryPhotos, enrichPhotosWithExif } from '../utils/galleryUtils'
 import PhotoLightbox from '../components/PhotoLightbox'
+import PrintOrderModal from '../components/PrintOrderModal'
 import './GalleryExplore.css'
 
 function GalleryExplore({ galleries }) {
@@ -14,6 +15,7 @@ function GalleryExplore({ galleries }) {
   const [loading, setLoading] = useState(true)
   const [activeIndex, setActiveIndex] = useState(0)
   const [selectedLightboxPhoto, setSelectedLightboxPhoto] = useState(null)
+  const [orderPhoto, setOrderPhoto] = useState(null)
 
   const summaryText = (currentGallery?.summary ?? currentGallery?.description ?? '').trim()
   const detailsText = (currentGallery?.details || '').trim()
@@ -186,8 +188,8 @@ function GalleryExplore({ galleries }) {
   // 5. Keyboard Navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Don't intercept if lightbox is open
-      if (selectedLightboxPhoto) return
+      // Don't intercept if lightbox or order modal is open
+      if (selectedLightboxPhoto || orderPhoto) return
 
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault()
@@ -206,7 +208,7 @@ function GalleryExplore({ galleries }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [handleNext, handlePrev, handleReturn, handleGoToRegularGallery, selectedLightboxPhoto])
+  }, [handleNext, handlePrev, handleReturn, handleGoToRegularGallery, selectedLightboxPhoto, orderPhoto])
 
   // 6. Touch swipe support for horizontal gestures
   const handleTouchStart = (e) => {
@@ -458,6 +460,8 @@ function GalleryExplore({ galleries }) {
         <PhotoLightbox
           photo={selectedLightboxPhoto}
           photos={photos}
+          isOrderOpen={Boolean(orderPhoto)}
+          onOrderPrint={(photo) => setOrderPhoto(photo)}
           onClose={() => setSelectedLightboxPhoto(null)}
           onNext={() => {
             const idx = photos.findIndex((p) => p.id === selectedLightboxPhoto.id)
@@ -471,6 +475,15 @@ function GalleryExplore({ galleries }) {
               setSelectedLightboxPhoto(photos[idx - 1])
             }
           }}
+        />
+      )}
+
+      {/* Print Order Inquiry Modal */}
+      {orderPhoto && (
+        <PrintOrderModal
+          photo={orderPhoto}
+          galleryName={currentGallery.name}
+          onClose={() => setOrderPhoto(null)}
         />
       )}
     </div>

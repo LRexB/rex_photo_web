@@ -30,6 +30,7 @@
     opacity: 0;
     transform: scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -187,6 +188,27 @@
   color: var(--text-light);
   font-weight: 500;
   word-break: break-word;
+}
+
+.lightbox-order-btn {
+  width: 100%;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-color);
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lightbox-order-btn:hover {
+  background: var(--accent-color);
+  color: var(--primary-color);
 }
 
 .metadata-counter {
