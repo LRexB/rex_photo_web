@@ -121,15 +121,17 @@ function GalleryRow({ title, galleries, actionLabel, onAction, layout = 'row' })
       </div>
 
       {isGrid ? (
-        <div className="gallery-grid-container" ref={scrollContainerRef}>
-          {galleries.map((gallery) => (
-            <GalleryCard
-              key={gallery.id}
-              gallery={gallery}
-              showDescription
-              onClick={() => navigate(`/gallery/${gallery.id}`)}
-            />
-          ))}
+        <div className="gallery-grid-stage">
+          <div className="gallery-grid-container" ref={scrollContainerRef}>
+            {galleries.map((gallery) => (
+              <GalleryCard
+                key={gallery.id}
+                gallery={gallery}
+                showDescription
+                onClick={() => navigate(`/gallery/${gallery.id}`)}
+              />
+            ))}
+          </div>
         </div>
       ) : (
         <div className="gallery-row-wrapper">
