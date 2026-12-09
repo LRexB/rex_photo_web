@@ -8,6 +8,10 @@
  *   4. Fallback: pre-filled mailto: link to `recipientEmail`
  */
 export const ORDER_CONFIG = {
+  // Flip to true when ready to accept live print orders
+  ordersEnabled: false,
+  comingSoonLabel: 'Order Print — Coming Soon',
+
   recipientEmail: 'info@rexbenning.com',
 
   // Cloudflare Pages Function endpoint (deployed from functions/api/order.js)

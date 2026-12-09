@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ORDER_CONFIG } from '../config/orderConfig'
 import './PhotoLightbox.css'
 
 function PhotoLightbox({ photo, photos, onClose, onNext, onPrev, onOrderPrint, isOrderOpen = false }) {
@@ -99,13 +100,24 @@ function PhotoLightbox({ photo, photos, onClose, onNext, onPrev, onOrderPrint, i
           </div>
 
           {onOrderPrint && (
-            <button
-              type="button"
-              className="lightbox-order-btn"
-              onClick={() => onOrderPrint(photo)}
-            >
-              Order Print
-            </button>
+            ORDER_CONFIG.ordersEnabled ? (
+              <button
+                type="button"
+                className="lightbox-order-btn"
+                onClick={() => onOrderPrint(photo)}
+              >
+                Order Print
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="lightbox-order-btn is-coming-soon"
+                disabled
+                title="Print ordering is coming soon"
+              >
+                {ORDER_CONFIG.comingSoonLabel || 'Order Print — Coming Soon'}
+              </button>
+            )
           )}
 
           <div className="metadata-counter">
