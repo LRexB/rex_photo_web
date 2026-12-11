@@ -8,8 +8,9 @@
  *   4. Fallback: pre-filled mailto: link to `recipientEmail`
  */
 export const ORDER_CONFIG = {
-  // Flip to true when ready to accept live print orders
-  ordersEnabled: false,
+  // Global switch: when true, galleries tagged with #forsale in description.txt show an active Order Print button.
+  // Galleries without #forsale never show the Order Print button.
+  ordersEnabled: true,
   comingSoonLabel: 'Order Print — Coming Soon',
 
   recipientEmail: 'info@rexbenning.com',
@@ -39,5 +40,12 @@ export const ORDER_CONFIG = {
     'With border',
     'Borderless'
   ]
+}
+
+/**
+ * Returns true if a gallery has the `#forsale` hashtag in its description.txt.
+ */
+export function isGalleryForSale(gallery) {
+  return Array.isArray(gallery?.tags) && gallery.tags.includes('forsale')
 }
 

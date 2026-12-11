@@ -1,6 +1,7 @@
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { getGalleryPhotos, enrichPhotosWithExif } from '../utils/galleryUtils'
+import { isGalleryForSale } from '../config/orderConfig'
 import Header from '../components/Header'
 import PhotoLightbox from '../components/PhotoLightbox'
 import PrintOrderModal from '../components/PrintOrderModal'
@@ -270,6 +271,8 @@ function GalleryExplore({ galleries }) {
         ? `${activePhotoNumber} of ${photos.length}`
         : '0 of 0'
 
+  const canOrderPrints = isGalleryForSale(currentGallery)
+
   return (
     <div
       className="gallery-explore-container"
@@ -428,7 +431,7 @@ function GalleryExplore({ galleries }) {
           photo={selectedLightboxPhoto}
           photos={photos}
           isOrderOpen={Boolean(orderPhoto)}
-          onOrderPrint={(photo) => setOrderPhoto(photo)}
+          onOrderPrint={canOrderPrints ? (photo) => setOrderPhoto(photo) : undefined}
           onClose={() => setSelectedLightboxPhoto(null)}
           onNext={() => {
             const idx = photos.findIndex((p) => p.id === selectedLightboxPhoto.id)
@@ -446,7 +449,7 @@ function GalleryExplore({ galleries }) {
       )}
 
       {/* Print Order Inquiry Modal */}
-      {orderPhoto && (
+      {canOrderPrints && orderPhoto && (
         <PrintOrderModal
           photo={orderPhoto}
           galleryName={currentGallery.name}

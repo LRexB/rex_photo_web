@@ -6,6 +6,7 @@ import PhotoLightbox from '../components/PhotoLightbox'
 import PrintOrderModal from '../components/PrintOrderModal'
 import Footer from '../components/Footer'
 import { getGalleryPhotos, enrichPhotosWithExif } from '../utils/galleryUtils'
+import { isGalleryForSale } from '../config/orderConfig'
 import './GalleryDetail.css'
 
 function GalleryDetail({ galleries }) {
@@ -103,6 +104,8 @@ function GalleryDetail({ galleries }) {
     )
   }
 
+  const canOrderPrints = isGalleryForSale(currentGallery)
+
   return (
     <div className="gallery-detail-page">
       <Header />
@@ -149,7 +152,7 @@ function GalleryDetail({ galleries }) {
           photo={selectedPhoto}
           photos={photos}
           isOrderOpen={Boolean(orderPhoto)}
-          onOrderPrint={(photo) => setOrderPhoto(photo)}
+          onOrderPrint={canOrderPrints ? (photo) => setOrderPhoto(photo) : undefined}
           onClose={() => setSelectedPhoto(null)}
           onNext={() => {
             const currentIndex = photos.findIndex(p => p.id === selectedPhoto.id)
@@ -166,7 +169,7 @@ function GalleryDetail({ galleries }) {
         />
       )}
 
-      {orderPhoto && (
+      {canOrderPrints && orderPhoto && (
         <PrintOrderModal
           photo={orderPhoto}
           galleryName={currentGallery.name}
