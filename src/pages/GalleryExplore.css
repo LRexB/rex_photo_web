@@ -508,7 +508,45 @@
 }
 
 /* --------------------------------------------------------------------------
-   Scroll Reminder Indicator (shows on first photo)
+   Floating Back Button (mirrors Scroll Reminder on the left side)
+   -------------------------------------------------------------------------- */
+.explore-back-floating {
+  position: fixed;
+  top: 104px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14, 14, 18, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  z-index: 90;
+  padding: 6px 14px;
+  color: var(--accent-color, #d4af37);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-back-floating:hover {
+  background: var(--accent-color, #d4af37);
+  color: #0b0b0d;
+  border-color: var(--accent-color, #d4af37);
+}
+
+.explore-back-floating .back-arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.explore-back-floating .back-text {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reminder / Back-to-Top Floating Button (top right)
    -------------------------------------------------------------------------- */
 .scroll-reminder {
   position: fixed;
@@ -519,26 +557,37 @@
   gap: 6px;
   background: rgba(14, 14, 18, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(212, 175, 55, 0.4);
-  z-index: 2100;
+  z-index: 90;
   padding: 6px 14px;
   color: var(--accent-color, #d4af37);
   font-size: 13px;
   font-weight: 500;
+  cursor: pointer;
   opacity: 0;
-  animation: scrollReminderFadeIn 1.2s forwards ease-out;
-  pointer-events: none;
+  animation: scrollReminderFadeIn 0.6s forwards ease-out;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
+
+.scroll-reminder:hover {
+  background: var(--accent-color, #d4af37);
+  color: #0b0b0d;
+  border-color: var(--accent-color, #d4af37);
+}
+
 .scroll-reminder .scroll-arrow {
   font-size: 16px;
   line-height: 1;
 }
+
 .scroll-reminder .scroll-text {
   white-space: nowrap;
 }
+
 @keyframes scrollReminderFadeIn {
-  0% { opacity: 0; transform: translate(0, 20px); }
-  100% { opacity: 0.9; transform: translate(0, 0); }
+  0% { opacity: 0; transform: translate(0, 10px); }
+  100% { opacity: 0.95; transform: translate(0, 0); }
 }
 
 @media (max-width: 900px) {
@@ -587,6 +636,13 @@
   .explore-counter-pill {
     font-size: 11px;
     padding: 1px 7px;
+  }
+
+  .explore-back-floating,
+  .scroll-reminder {
+    top: 108px;
+    padding: 5px 11px;
+    font-size: 12px;
   }
 
   .explore-slide-stage {

@@ -263,13 +263,6 @@ function GalleryExplore({ galleries }) {
   const progressPercent = totalSlides > 0 ? ((activeIndex + 1) / totalSlides) * 100 : 0
   const introBackdropSrc =
     photos[0]?.fullsize || photos[0]?.featured || photos[0]?.thumbnail || currentGallery.thumbnail
-  const activePhotoNumber = activeIndex - slideOffset + 1
-  const counterLabel =
-    hasDescriptionSlide && activeIndex === 0
-      ? 'About'
-      : photos.length > 0
-        ? `${activePhotoNumber} of ${photos.length}`
-        : '0 of 0'
 
   const canOrderPrints = isGalleryForSale(currentGallery)
 
@@ -286,10 +279,6 @@ function GalleryExplore({ galleries }) {
         centerContent={(
           <div className="explore-hud-center">
             <span className="explore-gallery-name">{currentGallery.name}</span>
-            <span className="explore-divider">•</span>
-            <span className="explore-counter-pill">
-              {counterLabel}
-            </span>
           </div>
         )}
       />
@@ -417,12 +406,41 @@ function GalleryExplore({ galleries }) {
           )
         })}
       </main>
-      {/* Scroll reminder: show on first photo */}
-      {activeIndex === 0 && (
-        <div className="scroll-reminder" aria-hidden="true">
-          <span className="scroll-arrow">⬇️</span>
+      {/* Floating Back Button (mirrors Scroll Reminder on the left side) */}
+      <button
+        type="button"
+        className="explore-back-floating"
+        onClick={handleReturn}
+        title="Back to previous page (Esc)"
+        aria-label="Back to previous page"
+      >
+        <span className="back-arrow" aria-hidden="true">←</span>
+        <span className="back-text">Back</span>
+      </button>
+
+      {/* Right-side floating control: Scroll reminder at top, "↑ Top" on subsequent slides */}
+      {activeIndex === 0 ? (
+        <button
+          type="button"
+          className="scroll-reminder"
+          onClick={handleNext}
+          title="Scroll to next item"
+          aria-label="Scroll for more"
+        >
+          <span className="scroll-arrow" aria-hidden="true">⬇️</span>
           <span className="scroll-text">Scroll for more</span>
-        </div>
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="scroll-reminder is-top-button"
+          onClick={() => scrollToSlide(0)}
+          title="Back to top of gallery"
+          aria-label="Back to top of gallery"
+        >
+          <span className="scroll-arrow" aria-hidden="true">↑</span>
+          <span className="scroll-text">Top</span>
+        </button>
       )}
 
       {/* Optional Lightbox for Full-Resolution Viewing */}
