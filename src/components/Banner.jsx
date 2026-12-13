@@ -4,8 +4,8 @@ function Banner() {
   return (
     <div className="banner">
       <div className="banner-image-wrapper">
-        <img 
-          src="/images/banner-image.jpg" 
+        <img
+          src="/images/banner-image.jpg"
           alt="Portfolio Banner"
           className="banner-image"
           onError={(e) => {
@@ -16,7 +16,10 @@ function Banner() {
       <div className="banner-overlay"></div>
       <div className="banner-content">
         <h1 className="banner-title">REX BENNING</h1>
-        <p className="banner-subtitle">Photography Portfolio</p>
+        <p className="banner-subtitle">PHOTOGRAPHY PORTFOLIO</p>
+        <p className="banner-subtitle">Based Ottawa, Ontario, I have over 60 years of experience in photography, from traditional film and prints to modern digital workflows.</p>
+        <p className="banner-subtitle">I like to specialize in studio, travel, and documentary photography, but I am open to other types of photography as well.</p>
+
       </div>
     </div>
   )
