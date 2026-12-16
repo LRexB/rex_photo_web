@@ -28,11 +28,7 @@ function AboutMe() {
           </section>
           <section>
             <h2>What I Do</h2>
-            <p>{/* Add professional activities */}</p>
-          </section>
-          <section>
-            <h2>History</h2>
-            <p>{/* Add background/history */}</p>
+            <p>Portraits, events, commercial, and fine art photography</p>
           </section>
         </div>
       </main>

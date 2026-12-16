@@ -75,7 +75,7 @@ function parseDescriptionText(text) {
       continue
     }
 
-    if (/^details:?$/i.test(trimmed)) {
+    if (/^details?:?$/i.test(trimmed)) {
       currentSection = 'details'
       hasExplicitSections = true
       continue
